@@ -26,7 +26,7 @@ def place_order(driver, customer, quantity):
 
 def test_home_page_lists_products(driver, base_url):
     driver.get(base_url + "/")
-    assert driver.title == "ShopLite"
+    assert driver.title == "ShopLite Store"
     assert driver.find_element(By.ID, "heading").text == "Products"
     cards = driver.find_elements(By.CSS_SELECTOR, ".product-card")
     assert len(cards) >= 5
