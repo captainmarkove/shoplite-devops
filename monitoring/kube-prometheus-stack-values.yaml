@@ -1,0 +1,55 @@
+# Helm values for prometheus-community/kube-prometheus-stack (release name: monitoring)
+alertmanager:
+  enabled: false
+
+# Control-plane components are not reachable for scraping on Minikube
+kubeEtcd:
+  enabled: false
+kubeScheduler:
+  enabled: false
+kubeControllerManager:
+  enabled: false
+kubeProxy:
+  enabled: false
+
+prometheus:
+  service:
+    type: NodePort
+    nodePort: 30090
+  prometheusSpec:
+    scrapeInterval: 15s
+    evaluationInterval: 15s
+    retention: 2d
+    # Pick up ServiceMonitors from every namespace (the application lives in "shoplite")
+    serviceMonitorSelectorNilUsesHelmValues: false
+    podMonitorSelectorNilUsesHelmValues: false
+    resources:
+      requests:
+        cpu: 200m
+        memory: 512Mi
+      limits:
+        memory: 1536Mi
+
+grafana:
+  service:
+    type: NodePort
+    nodePort: 30030
+  # Port 30030 is only reachable from the instructor/student IP (EC2 security group),
+  # so read access without login is enabled for the lab demonstration.
+  grafana.ini:
+    auth.anonymous:
+      enabled: true
+      org_role: Admin
+    users:
+      default_theme: light
+  sidecar:
+    dashboards:
+      enabled: true
+      label: grafana_dashboard
+      searchNamespace: ALL
+  defaultDashboardsTimezone: Asia/Karachi
+
+kube-state-metrics:
+  metricLabelsAllowlist:
+    - pods=[app]
+    - deployments=[app]

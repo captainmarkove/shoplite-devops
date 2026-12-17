@@ -1,0 +1,18 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: shoplite-services
+  namespace: shoplite
+  labels:
+    app.kubernetes.io/part-of: shoplite
+spec:
+  namespaceSelector:
+    matchNames:
+      - shoplite
+  selector:
+    matchLabels:
+      monitoring: shoplite
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s
