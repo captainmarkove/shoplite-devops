@@ -23,6 +23,7 @@ spec:
         app: order-service
         tier: backend
     spec:
+      terminationGracePeriodSeconds: 30
       containers:
         - name: order-service
           image: DOCKERHUB_USER/shoplite-order-service:IMAGE_TAG
@@ -44,6 +45,11 @@ spec:
                 secretKeyRef: {name: postgres-credentials, key: POSTGRES_PASSWORD}
             - name: PRODUCT_SERVICE_URL
               value: http://product-service:5001
+          lifecycle:
+            preStop:
+              exec:
+                # keep serving while the endpoint is removed from the Service
+                command: ["sleep", "5"]
           resources:
             requests:
               cpu: 200m

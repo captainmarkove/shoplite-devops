@@ -23,6 +23,7 @@ spec:
         app: frontend
         tier: web
     spec:
+      terminationGracePeriodSeconds: 30
       containers:
         - name: frontend
           image: DOCKERHUB_USER/shoplite-frontend:IMAGE_TAG
@@ -35,6 +36,11 @@ spec:
               value: http://product-service:5001
             - name: ORDER_SERVICE_URL
               value: http://order-service:5002
+          lifecycle:
+            preStop:
+              exec:
+                # keep serving while the endpoint is removed from the Service
+                command: ["sleep", "5"]
           resources:
             requests:
               cpu: 200m
