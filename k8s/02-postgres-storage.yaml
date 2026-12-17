@@ -1,0 +1,30 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: shoplite-postgres-pv
+  labels:
+    app.kubernetes.io/part-of: shoplite
+spec:
+  capacity:
+    storage: 2Gi
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: shoplite-manual
+  hostPath:
+    path: /data/shoplite-postgres
+    type: DirectoryOrCreate
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: postgres-data
+  namespace: shoplite
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: shoplite-manual
+  volumeName: shoplite-postgres-pv
+  resources:
+    requests:
+      storage: 2Gi
